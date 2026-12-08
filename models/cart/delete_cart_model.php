@@ -1,12 +1,12 @@
 <?php
 
 // ============================================================
-// CONFIGURATION — Paramètres du cookie de panier
+// CONFIGURATION - Paramètres du cookie de panier
 // ============================================================
 const CONFIG = [
-    'COOKIE_NAME'    => 'cart', // Nom du cookie stockant le panier en JSON
+    'COOKIE_NAME' => 'cart', // Nom du cookie stockant le panier en JSON
     'COOKIE_EXPIRES' => 0,      // 0 = cookie temporaire effacé à la fermeture du navigateur
-    'COOKIE_PATH'    => '/',    // Accessible sur tout le site
+    'COOKIE_PATH' => '/',    // Accessible sur tout le site
 ];
 
 // 1. Chargement de la session (aucune requête SQL à la suppression)

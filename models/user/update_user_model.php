@@ -1,7 +1,7 @@
 <?php
 
 // ============================================================
-// CONFIGURATION — Paramètres de modification d'un utilisateur
+// CONFIGURATION - Paramètres de modification d'un utilisateur
 // ============================================================
 const CONFIG = [
     'MIN_PASSWORD_LENGTH' => 3, // Longueur minimale si un nouveau mot de passe est saisi
@@ -28,7 +28,7 @@ if ($is_admin) {
     // 4. Mise à jour préparée en BDD avant la relecture
     if ($mode == "modif" && $id > 0) {
         $username = trim($_POST["username"]);
-        $role_id  = (int) $_POST["role_id"];
+        $role_id = (int) $_POST["role_id"];
 
         if (isset($_POST["password"])) {
             $new_password = $_POST["password"];
@@ -88,9 +88,9 @@ if ($is_admin) {
     // 6. Si l'admin vient de modifier son propre compte, on synchronise sa session active
     if ($mode == "modif" && $user && $id === $session_user_id) {
         $_SESSION["username"] = $user["username"];
-        $_SESSION["role"]     = $user["role_name"];
-        $session_username     = $_SESSION["username"];
-        $session_role         = $_SESSION["role"];
+        $_SESSION["role"] = $user["role_name"];
+        $session_username = $_SESSION["username"];
+        $session_role = $_SESSION["role"];
 
         if ($session_role === SESSION_CONFIG["ROLE_ADMIN"]) {
             $is_admin = true;

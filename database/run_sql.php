@@ -1,12 +1,12 @@
 <?php
 
 // ============================================================
-// CONFIGURATION — Paramètres techniques de connexion serveur
+// CONFIGURATION - Paramètres techniques de connexion serveur
 // Modifier ces valeurs pour ajuster la connexion d'administration.
 // ============================================================
 const RUNNER_CONFIG = [
     'ENV_FILE' => __DIR__ . '/../.env', // Chemin vers le fichier d'environnement (.env)
-    'CHARSET'  => 'utf8mb4',            // Encodage de la connexion MySQL
+    'CHARSET' => 'utf8mb4',            // Encodage de la connexion MySQL
 ];
 
 header('Content-Type: text/plain; charset=UTF-8');
@@ -19,9 +19,9 @@ if (!file_exists(CONFIG['SQL_FILE'])) {
     die("Erreur : fichier SQL introuvable (" . CONFIG['SQL_FILE'] . ")." . PHP_EOL);
 }
 
-$env      = parse_ini_file(RUNNER_CONFIG['ENV_FILE']);
-$host     = $env['DB_HOST'] ?? 'localhost';
-$user     = $env['DB_USER'] ?? 'root';
+$env = parse_ini_file(RUNNER_CONFIG['ENV_FILE']);
+$host = $env['DB_HOST'] ?? 'localhost';
+$user = $env['DB_USER'] ?? 'root';
 $password = $env['DB_PASSWORD'] ?? 'root';
 
 try {

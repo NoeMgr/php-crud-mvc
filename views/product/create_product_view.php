@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
+
 <head>
     <meta charset="UTF-8">
     <title>Ajouter un film</title>
     <link rel="stylesheet" href="../../style/style.css">
 </head>
+
 <body>
 
     <?php include __DIR__ . '/../nav.php'; ?>
@@ -35,7 +37,8 @@
                 ?>
             </select>
 
-            <label for="tags">Tags <span class="field-hint">(maintenir Ctrl pour en sélectionner plusieurs — optionnel)</span></label>
+            <label for="tags">Tags <span class="field-hint">(maintenir Ctrl pour en sélectionner plusieurs -
+                    optionnel)</span></label>
             <select id="tags" name="tags[]" multiple>
                 <?php
                 while ($ligne_tag = $resultats_tags->fetch()) {
@@ -43,6 +46,18 @@
                 }
                 ?>
             </select>
+
+            <?php foreach ($roles as $role): ?>
+                <?php $rid = (int) $role['id_role']; ?>
+                <label for="part_role_<?= $rid ?>">Participants - <?= htmlspecialchars($role['nom_role']) ?> <span
+                        class="field-hint">(maintenir Ctrl pour en sélectionner plusieurs - optionnel)</span></label>
+                <select id="part_role_<?= $rid ?>" name="participations[<?= $rid ?>][]" multiple>
+                    <?php foreach ($persons as $pers): ?>
+                        <option value="<?= (int) $pers['id_pers'] ?>">
+                            <?= htmlspecialchars($pers['prenom_pers'] . ' ' . $pers['nom_pers']) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            <?php endforeach; ?>
 
             <input type="submit" value="Ajouter le film" />
         </form>
@@ -54,4 +69,5 @@
     <?php endif; ?>
 
 </body>
+
 </html>

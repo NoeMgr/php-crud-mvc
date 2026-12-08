@@ -1,10 +1,10 @@
 -- ============================================================
--- CONFIGURATION — Paramètres d'exécution du seeder
+-- CONFIGURATION - Paramètres d'exécution du seeder
 -- Modifier le nom de la base si l'environnement cible diffère.
 -- ============================================================
 SET NAMES utf8mb4;                -- Force l'encodage UTF-8 complet (accents & caractères spéciaux)
 SET SQL_SAFE_UPDATES = 0;         -- Autorise les DELETE globaux de réinitialisation sans clause WHERE
-USE `dbname`;                   -- Base de données cible
+USE `dbname`;                   -- Base de données cible du projet TP CRUD PHP
 
 -- ============================================================
 -- 1. NETTOYAGE RÉEXÉCUTABLE (Ordre inverse des clés étrangères)
@@ -41,7 +41,7 @@ DELETE FROM `categorie`;
 ALTER TABLE `categorie` AUTO_INCREMENT = 1;
 
 -- ============================================================
--- 2. PEUPLEMENT NIVEAU 1 — Tables indépendantes
+-- 2. PEUPLEMENT NIVEAU 1 - Tables indépendantes
 -- ============================================================
 
 -- Catégories de films
@@ -90,10 +90,10 @@ INSERT INTO `roles` (`id`, `name`) VALUES
 (2, 'user');
 
 -- ============================================================
--- 3. PEUPLEMENT NIVEAU 2 — Table principale `produit`
+-- 3. PEUPLEMENT NIVEAU 2 - Table principale `produit`
 -- Note pédagogique : Les films 7 et 8 n'ont volontairement aucune
--- ligne dans `ass_prod_tag` ni `participation` afin de faciliter
--- les premiers tests de suppression simple (DELETE) sans blocage FK.
+-- ligne dans `ass_prod_tag` ni `participation` afin d'illustrer
+-- l'affichage d'un film sans tag ni participant (« Aucun »).
 -- ============================================================
 
 INSERT INTO `produit` (`id_produit`, `nom_produit`, `desc_produit`, `fk_categ`) VALUES
@@ -112,7 +112,7 @@ INSERT INTO `users` (`id`, `username`, `password`, `role_id`) VALUES
 (2, 'user', '$2y$12$rK4hm0Ke7/CkvmK9NixYX.HrBrijO/VC65jv5kxaFPrKzMSTwzu2C', 2);
 
 -- ============================================================
--- 4. PEUPLEMENT NIVEAU 3 — Tables d'association
+-- 4. PEUPLEMENT NIVEAU 3 - Tables d'association
 -- ============================================================
 
 -- Association produit <-> tag (attention au nom de colonne `fk_prod`)

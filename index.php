@@ -17,7 +17,6 @@
         <a href="controllers/person/ReadPersonController.php">Personnes</a>
         <a href="controllers/role/ReadRoleController.php">Rôles</a>
         <a href="controllers/tag/ReadTagController.php">Tags</a>
-        <a href="controllers/participation/ReadParticipationController.php">Participations</a>
         <?php if ($is_admin): ?>
             <a href="controllers/user/ReadUserController.php">Utilisateurs</a>
         <?php endif; ?>
@@ -48,7 +47,7 @@
         <tbody>
             <tr>
                 <td><strong>Films</strong></td>
-                <td><code>produit</code>, <code>ass_prod_tag</code></td>
+                <td><code>produit</code>, <code>ass_prod_tag</code>, <code>participation</code></td>
                 <td>
                     <a class="action" href="controllers/product/ReadProductController.php">Voir la liste</a>
                     <?php if ($is_admin): ?>
@@ -93,16 +92,6 @@
                     <a class="action" href="controllers/tag/ReadTagController.php">Voir la liste</a>
                     <?php if ($is_admin): ?>
                         <a class="action" href="controllers/tag/CreateTagController.php">+ Ajouter</a>
-                    <?php endif; ?>
-                </td>
-            </tr>
-            <tr>
-                <td><strong>Participations</strong></td>
-                <td><code>participation</code></td>
-                <td>
-                    <a class="action" href="controllers/participation/ReadParticipationController.php">Voir la liste</a>
-                    <?php if ($is_admin): ?>
-                        <a class="action" href="controllers/participation/CreateParticipationController.php">+ Ajouter</a>
                     <?php endif; ?>
                 </td>
             </tr>

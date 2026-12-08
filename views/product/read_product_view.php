@@ -21,6 +21,7 @@
                 <th>Titre du film</th>
                 <th>Catégorie</th>
                 <th>Tags</th>
+                <th>Participants</th>
                 <th>Description</th>
                 <?php if ($is_logged_in): ?>
                     <th>Actions</th>
@@ -31,9 +32,9 @@
             <?php if (empty($products)): ?>
                 <?php
                 if ($is_logged_in) {
-                    $colspan = 6;
+                    $colspan = 7;
                 } else {
-                    $colspan = 5;
+                    $colspan = 6;
                 }
                 ?>
                 <tr>
@@ -58,6 +59,17 @@
                             if (!empty($tags_by_product[$prod_id])) {
                                 foreach ($tags_by_product[$prod_id] as $tag_name) {
                                     echo '<span class="tag-badge">' . htmlspecialchars($tag_name) . '</span> ';
+                                }
+                            } else {
+                                echo '<span class="tag-empty">Aucun</span>';
+                            }
+                            ?>
+                        </td>
+                        <td>
+                            <?php
+                            if (!empty($participations_by_product[$prod_id])) {
+                                foreach ($participations_by_product[$prod_id] as $part_label) {
+                                    echo '<span class="tag-badge">' . htmlspecialchars($part_label) . '</span> ';
                                 }
                             } else {
                                 echo '<span class="tag-empty">Aucun</span>';

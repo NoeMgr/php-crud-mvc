@@ -5,7 +5,6 @@
     <a href="../person/ReadPersonController.php">Personnes</a>
     <a href="../role/ReadRoleController.php">Rôles</a>
     <a href="../tag/ReadTagController.php">Tags</a>
-    <a href="../participation/ReadParticipationController.php">Participations</a>
     <?php if ($is_admin): ?>
         <a href="../user/ReadUserController.php">Utilisateurs</a>
     <?php endif; ?>

@@ -1,11 +1,11 @@
 <?php
 
 // ============================================================
-// CONFIGURATION — Valeurs paramétrables de l'inscription
+// CONFIGURATION - Valeurs paramétrables de l'inscription
 // Modifier ces valeurs pour ajuster le rôle par défaut ou la taille minimale.
 // ============================================================
 const CONFIG = [
-    'DEFAULT_ROLE'        => 'user', // Rôle attribué automatiquement à tout nouvel inscrit
+    'DEFAULT_ROLE' => 'user', // Rôle attribué automatiquement à tout nouvel inscrit
     'MIN_PASSWORD_LENGTH' => 3,      // Longueur minimale du mot de passe accepté
 ];
 
@@ -29,7 +29,7 @@ if (isset($_POST["username"]) && isset($_POST["password"])) {
         $role_row = $req_role->fetch();
 
         if ($role_row) {
-            $role_id         = (int) $role_row["id"];
+            $role_id = (int) $role_row["id"];
             $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
             // 4. Insertion préparée avec gestion des doublons sur `username` (UNIQUE)

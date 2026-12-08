@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <title>Liste des utilisateurs</title>
     <link rel="stylesheet" href="../../style/style.css">
 </head>
+
 <body>
 
     <?php include __DIR__ . '/../nav.php'; ?>
@@ -44,7 +46,8 @@
                             <td>
                                 <a class="action" href="UpdateUserController.php?id=<?= (int) $u['id'] ?>">Modifier</a>
                                 <?php if ((int) $u['id'] !== $session_user_id): ?>
-                                    <a class="action delete" href="DeleteUserController.php?id=<?= (int) $u['id'] ?>" onclick="return confirm('Confirmer la suppression de cet utilisateur ?');">Supprimer</a>
+                                    <a class="action delete" href="DeleteUserController.php?id=<?= (int) $u['id'] ?>"
+                                        onclick="return confirm('Confirmer la suppression de cet utilisateur ?');">Supprimer</a>
                                 <?php endif; ?>
                             </td>
                         </tr>
@@ -58,4 +61,5 @@
     <?php endif; ?>
 
 </body>
+
 </html>

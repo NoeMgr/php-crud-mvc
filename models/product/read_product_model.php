@@ -26,3 +26,21 @@ foreach ($rows_tags as $row_tag) {
     }
     $tags_by_product[$prod_id][] = $row_tag['nom_tag'];
 }
+
+// 4. Récupération des participations associées à chaque film (regroupées par identifiant de film)
+$sql_part = "SELECT participation.fk_produit, personne.prenom_pers, personne.nom_pers, role.nom_role
+             FROM participation
+             INNER JOIN personne ON participation.fk_pers = personne.id_pers
+             INNER JOIN role ON participation.fk_role = role.id_role
+             ORDER BY role.nom_role ASC, personne.nom_pers ASC, personne.prenom_pers ASC";
+
+$rows_part = $connexion->query($sql_part)->fetchAll();
+
+$participations_by_product = [];
+foreach ($rows_part as $row_part) {
+    $prod_id = (int) $row_part['fk_produit'];
+    if (!isset($participations_by_product[$prod_id])) {
+        $participations_by_product[$prod_id] = [];
+    }
+    $participations_by_product[$prod_id][] = $row_part['prenom_pers'] . ' ' . $row_part['nom_pers'] . ' (' . $row_part['nom_role'] . ')';
+}

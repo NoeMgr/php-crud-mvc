@@ -80,15 +80,14 @@ Le seeder crée deux comptes avec mots de passe hachés via `password_hash()` :
 ```text
 .
 ├── config/
-│   ├── db.php              # Lecture du .env (parse_ini_file) et connexion PDO ($pdo / $connexion)
+│   ├── db.php              # Lecture du .env (parse_ini_file) et connexion PDO ($connexion)
 │   └── session.php         # Démarrage de session et exposition des variables ($is_logged_in, $is_admin...)
 ├── controllers/            # Contrôleurs légers (2 include : modèle puis vue)
 │   ├── auth/               # LoginController, RegisterController, LogoutController
 │   ├── cart/               # AddCartController, ReadCartController, UpdateCartController, DeleteCartController
 │   ├── category/           # CRUD Catégories
-│   ├── participation/      # CRUD Participations
 │   ├── person/             # CRUD Personnes
-│   ├── product/            # CRUD Films + association tags
+│   ├── product/            # CRUD Films + association tags et participants
 │   ├── role/               # CRUD Rôles cinéma
 │   ├── tag/                # CRUD Tags
 │   └── user/               # CRUD Utilisateurs (admin uniquement)
@@ -119,22 +118,22 @@ Le seeder crée deux comptes avec mots de passe hachés via `password_hash()` :
 
 | Niveau | Table | Rôle |
 |--------|-------|------|
-| 1 — Indépendantes | `categorie` | Catégories de films (`id_categ`, `nom_categ`) |
-| 1 — Indépendantes | `personne` | Personnalités du cinéma (`id_pers`, `nom_pers`, `prenom_pers`) |
-| 1 — Indépendantes | `role` | Métiers du cinéma (`id_role`, `nom_role`) |
-| 1 — Indépendantes | `tag` | Tags thématiques (`id_tag`, `nom_tag`) |
-| 1 — Indépendantes | `roles` | Rôles applicatifs (`admin`, `user`) |
-| 2 — Principales | `produit` | Films liés à `categorie` (`fk_categ`) |
-| 2 — Principales | `users` | Comptes utilisateurs liés à `roles` (`role_id`) |
-| 3 — Associations | `ass_prod_tag` | Liaison N-N `produit` ↔ `tag` (`ON DELETE CASCADE ON UPDATE CASCADE`) |
-| 3 — Associations | `participation` | Liaison ternaire `produit` ↔ `role` ↔ `personne` (`ON DELETE CASCADE ON UPDATE CASCADE`) |
+| 1 - Indépendantes | `categorie` | Catégories de films (`id_categ`, `nom_categ`) |
+| 1 - Indépendantes | `personne` | Personnalités du cinéma (`id_pers`, `nom_pers`, `prenom_pers`) |
+| 1 - Indépendantes | `role` | Métiers du cinéma (`id_role`, `nom_role`) |
+| 1 - Indépendantes | `tag` | Tags thématiques (`id_tag`, `nom_tag`) |
+| 1 - Indépendantes | `roles` | Rôles applicatifs (`admin`, `user`) |
+| 2 - Principales | `produit` | Films liés à `categorie` (`fk_categ`) |
+| 2 - Principales | `users` | Comptes utilisateurs liés à `roles` (`role_id`) |
+| 3 - Associations | `ass_prod_tag` | Liaison N-N `produit` ↔ `tag` (`ON DELETE CASCADE ON UPDATE CASCADE`) |
+| 3 - Associations | `participation` | Liaison ternaire `produit` ↔ `role` ↔ `personne` (`ON DELETE CASCADE ON UPDATE CASCADE`) |
 
 ### Fonctionnement des modules clés
 
-- **CRUD métier (`product`, `category`, `person`, `role`, `tag`, `participation`)** :
+- **CRUD métier (`product`, `category`, `person`, `role`, `tag`)** :
   - Consultation ouverte à tous en lecture.
   - Création, modification et suppression réservées au rôle `admin` (`$is_admin`), avec double contrôle dans le modèle et la vue.
-  - Le module `product` gère également l'affectation de tags multiples via `ass_prod_tag`.
+  - Le module `product` gère également l'affectation de tags multiples via `ass_prod_tag` et des participants par rôle via `participation`.
 - **Authentification & Utilisateurs (`auth`, `user`)** :
   - Inscription (`RegisterController`), connexion (`LoginController` avec `session_regenerate_id(true)` et `password_verify()`), déconnexion (`LogoutController`).
   - L'inscription attribue par défaut le rôle `user`.
@@ -159,6 +158,6 @@ Le seeder crée deux comptes avec mots de passe hachés via `password_hash()` :
   - Double contrôle d'accès côté serveur (modèles) et côté affichage (vues) via `$is_logged_in` et `$is_admin`.
   - Protection anti-auto-suppression empêchant un administrateur de supprimer son propre compte (`$id === $session_user_id` dans `delete_user_model.php`).
 - **Validation des entrées et isolation des secrets** :
-  - Nettoyage et contrôle des saisies (`trim()`, longueur minimale de mot de passe, cast `(int)` + déduplication sur `tags[]`, validation `is_array()` du JSON du cookie panier).
+  - Nettoyage et contrôle des saisies (`trim()`, longueur minimale de mot de passe, cast `(int)` + déduplication sur `tags[]` et `participations[]`, validation `is_array()` du JSON du cookie panier).
   - Identifiants BDD isolés dans `.env` (chargés par `parse_ini_file()` et exclus du suivi Git via `.gitignore`).
 - **Compatibilité PHP 7.0** : syntaxe procédurale et appels `setcookie()` à paramètres positionnels.

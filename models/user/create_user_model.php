@@ -1,7 +1,7 @@
 <?php
 
 // ============================================================
-// CONFIGURATION — Paramètres de création d'un utilisateur
+// CONFIGURATION - Paramètres de création d'un utilisateur
 // ============================================================
 const CONFIG = [
     'MIN_PASSWORD_LENGTH' => 3, // Longueur minimale du mot de passe à la création
@@ -15,7 +15,7 @@ if ($is_admin) {
     if (isset($_POST["username"]) && isset($_POST["password"]) && isset($_POST["role_id"])) {
         $username = trim($_POST["username"]);
         $password = $_POST["password"];
-        $role_id  = (int) $_POST["role_id"];
+        $role_id = (int) $_POST["role_id"];
 
         if ($username === "" || strlen($password) < CONFIG["MIN_PASSWORD_LENGTH"] || $role_id <= 0) {
             $mode = "invalide";

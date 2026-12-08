@@ -1,12 +1,12 @@
 <?php
 
 // ============================================================
-// CONFIGURATION — Paramètres du cookie de panier
+// CONFIGURATION - Paramètres du cookie de panier
 // ============================================================
 const CONFIG = [
-    'COOKIE_NAME'    => 'cart', // Nom du cookie stockant le panier en JSON
+    'COOKIE_NAME' => 'cart', // Nom du cookie stockant le panier en JSON
     'COOKIE_EXPIRES' => 0,      // 0 = cookie temporaire effacé à la fermeture du navigateur
-    'COOKIE_PATH'    => '/',    // Accessible sur tout le site
+    'COOKIE_PATH' => '/',    // Accessible sur tout le site
 ];
 
 // 1. Chargement de la session (aucune requête SQL à la modification)
@@ -39,20 +39,20 @@ if ($is_logged_in) {
                 setcookie(CONFIG['COOKIE_NAME'], json_encode($cart_items), CONFIG['COOKIE_EXPIRES'], CONFIG['COOKIE_PATH']);
 
                 $current_qty = $qty;
-                $mode        = "modif";
+                $mode = "modif";
             } else {
                 $current_qty = (int) $cart_items[$id];
-                $mode        = "erreur";
+                $mode = "erreur";
             }
         } else {
             $current_qty = (int) $cart_items[$id];
-            $mode        = "initial";
+            $mode = "initial";
         }
     } else {
         $current_qty = 0;
-        $mode        = "introuvable";
+        $mode = "introuvable";
     }
 } else {
     $current_qty = 0;
-    $mode        = "interdit";
+    $mode = "interdit";
 }

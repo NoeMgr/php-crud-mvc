@@ -1,7 +1,7 @@
 <?php
 
 // ============================================================
-// CONFIGURATION — Paramètres de lecture du cookie de panier
+// CONFIGURATION - Paramètres de lecture du cookie de panier
 // ============================================================
 const CONFIG = [
     'COOKIE_NAME' => 'cart', // Nom du cookie stockant le panier en JSON
@@ -10,7 +10,7 @@ const CONFIG = [
 // 1. Connexion à la BDD (inclut automatiquement config/session.php)
 include __DIR__ . '/../../config/db.php';
 
-$cart_lines     = [];
+$cart_lines = [];
 $total_articles = 0;
 
 // 2. Lecture du cookie et interrogation SQL uniquement à la consultation du panier
@@ -27,7 +27,7 @@ if ($is_logged_in && isset($_COOKIE[CONFIG['COOKIE_NAME']])) {
 
         foreach ($cart_items as $id_prod => $quantite) {
             $id_int = (int) $id_prod;
-            $qty    = (int) $quantite;
+            $qty = (int) $quantite;
 
             if ($id_int > 0 && $qty > 0) {
                 $req->bindParam(":id", $id_int, PDO::PARAM_INT);
@@ -42,21 +42,21 @@ if ($is_logged_in && isset($_COOKIE[CONFIG['COOKIE_NAME']])) {
                     }
 
                     $cart_lines[] = [
-                        'id_produit'  => $id_int,
+                        'id_produit' => $id_int,
                         'nom_produit' => $film['nom_produit'],
-                        'nom_categ'   => $categ_label,
-                        'quantity'    => $qty,
-                        'disponible'  => true,
+                        'nom_categ' => $categ_label,
+                        'quantity' => $qty,
+                        'disponible' => true,
                     ];
                     $total_articles = $total_articles + $qty;
                 } else {
                     // L'identifiant présent dans le cookie n'existe pas ou plus en BDD
                     $cart_lines[] = [
-                        'id_produit'  => $id_int,
+                        'id_produit' => $id_int,
                         'nom_produit' => 'Produit non disponible (introuvable ou supprimé)',
-                        'nom_categ'   => '-',
-                        'quantity'    => $qty,
-                        'disponible'  => false,
+                        'nom_categ' => '-',
+                        'quantity' => $qty,
+                        'disponible' => false,
                     ];
                 }
             }

@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
+
 <head>
     <meta charset="UTF-8">
     <title>Modifier un film</title>
     <link rel="stylesheet" href="../../style/style.css">
 </head>
+
 <body>
 
     <?php include __DIR__ . '/../nav.php'; ?>
@@ -23,10 +25,12 @@
 
             <form action="" method="POST">
                 <label for="nom_produit">Nom du film</label>
-                <input type="text" id="nom_produit" name="nom_produit" value="<?= htmlspecialchars($product['nom_produit']) ?>" required />
+                <input type="text" id="nom_produit" name="nom_produit" value="<?= htmlspecialchars($product['nom_produit']) ?>"
+                    required />
 
                 <label for="desc_produit">Description</label>
-                <textarea id="desc_produit" name="desc_produit" required><?= htmlspecialchars($product['desc_produit']) ?></textarea>
+                <textarea id="desc_produit" name="desc_produit"
+                    required><?= htmlspecialchars($product['desc_produit']) ?></textarea>
 
                 <label for="fk_categ">Catégorie</label>
                 <select id="fk_categ" name="fk_categ" required>
@@ -42,7 +46,8 @@
                     ?>
                 </select>
 
-                <label for="tags">Tags <span class="field-hint">(maintenir Ctrl pour en sélectionner ou désélectionner plusieurs)</span></label>
+                <label for="tags">Tags <span class="field-hint">(maintenir Ctrl pour en sélectionner ou désélectionner
+                        plusieurs)</span></label>
                 <select id="tags" name="tags[]" multiple>
                     <?php
                     while ($ligne_tag = $resultats_tags->fetch()) {
@@ -56,6 +61,33 @@
                     ?>
                 </select>
 
+                <?php foreach ($roles as $role): ?>
+                    <?php
+                    $rid = (int) $role['id_role'];
+                    if (isset($selected_participations_by_role[$rid])) {
+                        $selected_for_role = $selected_participations_by_role[$rid];
+                    } else {
+                        $selected_for_role = [];
+                    }
+                    ?>
+                    <label for="part_role_<?= $rid ?>">Participants - <?= htmlspecialchars($role['nom_role']) ?> <span
+                            class="field-hint">(maintenir Ctrl pour en sélectionner ou désélectionner plusieurs)</span></label>
+                    <select id="part_role_<?= $rid ?>" name="participations[<?= $rid ?>][]" multiple>
+                        <?php foreach ($persons as $pers): ?>
+                            <?php
+                            $pid = (int) $pers['id_pers'];
+                            if (in_array($pid, $selected_for_role, true)) {
+                                $selected_pers = " selected";
+                            } else {
+                                $selected_pers = "";
+                            }
+                            ?>
+                            <option value="<?= $pid ?>" <?= $selected_pers ?>>
+                                <?= htmlspecialchars($pers['prenom_pers'] . ' ' . $pers['nom_pers']) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                <?php endforeach; ?>
+
                 <input type="submit" value="Enregistrer les modifications" />
             </form>
 
@@ -68,4 +100,5 @@
     <?php endif; ?>
 
 </body>
+
 </html>

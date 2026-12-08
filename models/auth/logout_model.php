@@ -1,7 +1,7 @@
 <?php
 
 // ============================================================
-// CONFIGURATION — Paramètres du cookie à détruire au logout
+// CONFIGURATION - Paramètres du cookie à détruire au logout
 // ============================================================
 const CONFIG = [
     'COOKIE_NAME' => 'cart', // Nom du cookie de panier supprimé à la déconnexion
@@ -19,9 +19,9 @@ $_SESSION = [];
 session_destroy();
 
 // 4. Réinitialisation immédiate des variables pour l'affichage courant (nav.php)
-$is_logged_in     = false;
-$session_user_id  = 0;
+$is_logged_in = false;
+$session_user_id = 0;
 $session_username = '';
-$session_role     = '';
-$is_admin         = false;
-$mode             = 'deconnecte';
+$session_role = '';
+$is_admin = false;
+$mode = 'deconnecte';
