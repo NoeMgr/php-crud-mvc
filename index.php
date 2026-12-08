@@ -4,7 +4,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Accueil — Gestion crud_mvc</title>
+    <title>Accueil</title>
     <link rel="stylesheet" href="style/style.css">
 </head>
 

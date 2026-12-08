@@ -1,11 +1,11 @@
 -- ============================================================
 -- 1. CRÉATION ET SÉLECTION DE LA BASE
 -- ============================================================
-CREATE DATABASE IF NOT EXISTS `crud_mvc`
+CREATE DATABASE IF NOT EXISTS `dbname`
     CHARACTER SET utf8mb4 
     COLLATE utf8mb4_unicode_ci;
 
-USE `crud_mvc`;
+USE `dbname`;
 
 -- ============================================================
 -- 2. TABLES INDÉPENDANTES (Niveau 1)

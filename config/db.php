@@ -9,7 +9,7 @@ include_once __DIR__ . '/session.php';
 $env = parse_ini_file(__DIR__ . '/../.env');
 
 $host     = $env['DB_HOST'] ?? 'localhost';
-$dbname   = $env['DB_NAME'] ?? 'crud_mvc';
+$dbname   = $env['DB_NAME'] ?? 'dbname';
 $user     = $env['DB_USER'] ?? 'root';
 $password = $env['DB_PASSWORD'] ?? 'root';
 $charset  = 'utf8mb4';

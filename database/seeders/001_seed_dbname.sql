@@ -4,7 +4,7 @@
 -- ============================================================
 SET NAMES utf8mb4;                -- Force l'encodage UTF-8 complet (accents & caractères spéciaux)
 SET SQL_SAFE_UPDATES = 0;         -- Autorise les DELETE globaux de réinitialisation sans clause WHERE
-USE `crud_mvc`;                   -- Base de données cible du projet TP CRUD PHP
+USE `dbname`;                   -- Base de données cible
 
 -- ============================================================
 -- 1. NETTOYAGE RÉEXÉCUTABLE (Ordre inverse des clés étrangères)

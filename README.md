@@ -30,13 +30,13 @@ Copier le fichier modèle `.env.example` vers `.env` à la racine du projet, pui
 
 ```ini
 DB_HOST=localhost
-DB_NAME=crud_mvc
+DB_NAME=dbname
 DB_USER=root
 DB_PASSWORD=root
 ```
 
 > [!NOTE]
-> Les scripts SQL fournis (`001_create_tables_crud_mvc.sql` et `001_seed_crud_mvc.sql`) créent et ciblent la base nommée `crud_mvc`. Pensez à remplacer `dbname` par `crud_mvc` dans votre `.env`.
+> Les scripts SQL fournis (`001_create_tables_dbname.sql` et `001_seed_dbname.sql`) créent et ciblent par défaut la base nommée `dbname`. Si vous modifiez le nom de la base, pensez à l'adapter dans `.env` (`DB_NAME`), dans les deux scripts SQL (`CREATE DATABASE` / `USE`), ainsi que dans la valeur de repli de `config/db.php` (`$dbname = $env['DB_NAME'] ?? 'dbname';`).
 
 ### 3. Créer la base de données et les tables
 
@@ -46,7 +46,7 @@ Exécuter le script de migration depuis la racine du projet (en CLI ou directeme
 php database/migrate.php
 ```
 
-Ce script exécute `database/migrations/001_create_tables_crud_mvc.sql` via `database/run_sql.php` pour créer la base `crud_mvc` et ses **9 tables**.
+Ce script exécute `database/migrations/001_create_tables_dbname.sql` via `database/run_sql.php` pour créer la base `dbname` et ses **9 tables**.
 
 ### 4. Peupler la base avec les données de test
 
@@ -56,7 +56,7 @@ Exécuter le script de peuplement :
 php database/seed.php
 ```
 
-Ce script exécute `database/seeders/001_seed_crud_mvc.sql` pour réinitialiser et remplir les 9 tables avec des films, catégories, personnes, rôles, tags, participations et comptes utilisateurs de test.
+Ce script exécute `database/seeders/001_seed_dbname.sql` pour réinitialiser et remplir les 9 tables avec des films, catégories, personnes, rôles, tags, participations et comptes utilisateurs de test.
 
 ### 5. Lancer l'application
 
@@ -94,9 +94,9 @@ Le seeder crée deux comptes avec mots de passe hachés via `password_hash()` :
 │   └── user/               # CRUD Utilisateurs (admin uniquement)
 ├── database/
 │   ├── migrations/
-│   │   └── 001_create_tables_crud_mvc.sql
+│   │   └── 001_create_tables_dbname.sql
 │   ├── seeders/
-│   │   └── 001_seed_crud_mvc.sql
+│   │   └── 001_seed_dbname.sql
 │   ├── migrate.php         # Lanceur de migration
 │   ├── seed.php            # Lanceur de peuplement
 │   └── run_sql.php         # Moteur d'exécution SQL partagé
@@ -113,7 +113,7 @@ Le seeder crée deux comptes avec mots de passe hachés via `password_hash()` :
 
 ---
 
-## Modules et base de données (`crud_mvc`)
+## Modules et base de données
 
 ### Modèle de données (9 tables SQL)
 

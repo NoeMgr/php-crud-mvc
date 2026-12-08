@@ -11,7 +11,7 @@
 
     <?php if ($is_admin): ?>
 
-        <h1>Liste des utilisateurs (crud_mvc)</h1>
+        <h1>Liste des utilisateurs</h1>
         <p><a href="CreateUserController.php" class="btn">+ Ajouter un utilisateur</a></p>
 
         <table>
