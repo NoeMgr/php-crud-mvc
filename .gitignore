@@ -1,0 +1,16 @@
+# Dossier de référence pédagogique (non versionné)
+/docs/
+
+# Variables d'environnement locales
+.env
+
+# Fichiers Markdown à la racine (sauf le README principal)
+/*.md
+!README.md
+
+# Fichiers système et IDE
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
